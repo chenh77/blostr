@@ -1,0 +1,5 @@
+jax>=0.9.0
+jaxlib>=0.9.0
+numpy>=2.0
+scipy>=1.16
+k-means-constrained>=0.7.6
