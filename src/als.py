@@ -1,9 +1,9 @@
 """
 Alternating Least Squares (ALS) for tensor ring decomposition.
 
-  - `als_step` (one full sweep) is JIT-compiled for speed.
-  - `als` provides a Python loop with early stopping for interactive use.
-  - `als_fixed` wraps jax.lax.fori_loop for a fully JIT-able fixed-iteration version.
+  - `als_step` performs one full sweep over all cores.
+  - `als` provides a loop with early stopping for interactive use.
+  - `als_fixed` is a fixed-iteration version with no early stopping.
 
 Update rule for core k (ridge regularized):
     X   = mat_by_row(Qneqk).T          shape (r^2, prod_{j≠k} d_j)
@@ -20,7 +20,7 @@ from .utils import mat_by_row, tensor_from_col, unfold_tensor, compute_Qneqk
 
 
 # ---------------------------------------------------------------------------
-# Single-core update (JIT per mode k)
+# Single-core update 
 # ---------------------------------------------------------------------------
 
 @partial(jax.jit, static_argnums=(2,))
@@ -121,13 +121,13 @@ def als(T, Qlist, max_iter=1000, epsilon=1e-12, lamb=1e-6, verbose=False):
 
 
 # ---------------------------------------------------------------------------
-# Fully JIT-able fixed-iteration ALS (no early stopping)
+# Fixed-iteration ALS (no early stopping)
 # ---------------------------------------------------------------------------
 
 @partial(jax.jit, static_argnums=(2, 3))
 def als_fixed(T, Qlist_tuple, n, max_iter, lamb):
     """
-    Fixed-iteration ALS, fully JIT-compiled via jax.lax.fori_loop.
+    Fixed-iteration ALS (no early stopping).
 
     Parameters
     ----------

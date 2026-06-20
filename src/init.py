@@ -15,8 +15,6 @@ from scipy.linalg import block_diag
 from k_means_constrained import KMeansConstrained
 import jax.numpy as jnp
 
-from .utils import Pi as Pi_jax
-
 
 # ---------------------------------------------------------------------------
 # Helpers (numpy-based; called once at init time)

@@ -49,7 +49,7 @@ def frobenius_error_sampled(T, Q_list, key, num_samples=5000, relative=True):
     ----------
     T           : jnp array
     Q_list      : list of jnp arrays, TR cores
-    key         : JAX PRNG key
+    key         : PRNG key
     num_samples : int, number of random samples
     relative    : bool
 

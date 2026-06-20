@@ -1,7 +1,7 @@
 """
 Tensor ring data generation.
 
-All generation functions accept a JAX PRNG key and return JAX arrays.
+All generation functions accept a PRNG key and return array cores/tensors.
 """
 
 import jax
@@ -16,7 +16,7 @@ def generate_cores(key, dim, r, signal_sd=10.0):
 
     Parameters
     ----------
-    key       : JAX PRNG key
+    key       : PRNG key
     dim       : sequence of ints, mode dimensions [d_0, ..., d_{n-1}]
     r         : sequence of ints, TR ranks [r_0, ..., r_{n-1}] (circular: r_n = r_0)
     signal_sd : float, standard deviation of Gaussian entries
@@ -50,7 +50,7 @@ def generate_tr_data(key, dim, r, noise_sd=0.01, signal_sd=10.0):
 
     Parameters
     ----------
-    key      : JAX PRNG key
+    key      : PRNG key
     dim      : sequence of ints
     r        : sequence of ints (TR ranks)
     noise_sd : float, standard deviation of additive Gaussian noise
