@@ -31,7 +31,7 @@ import jax
 from src import generate_tr_data, random_cores, als, frobenius_error
 
 key = jax.random.PRNGKey(0)
-dim, r = [8, 8, 8, 8], [3, 3, 3, 3]
+dim, r = [10, 10, 10, 10], [3, 3, 3, 3]
 
 data = generate_tr_data(key, dim, r, noise_sd=0.01)
 Qlist = random_cores(key, dim, r)
